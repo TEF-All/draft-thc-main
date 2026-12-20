@@ -207,3 +207,14 @@ footer{background:#f5f8fc;border-top:1px solid #e0e7f0}
 .home-page .service h3{grid-column:2;align-self:center}
 .home-page .service .icon-box{grid-row:1 / span 2}
 }
+
+/* Activity placeholder blocks (4-up Clean Editorial grid) */
+.activities{padding:8px 0 54px}
+.act-sub{font-size:.88rem;color:var(--muted);font-weight:600}
+.act-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.act-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 20px;display:flex;flex-direction:column;gap:8px;min-height:168px}
+.act-tag{width:fit-content;padding:4px 10px;border-radius:8px;background:var(--soft);color:var(--blue);font-size:.78rem;font-weight:700}
+.act-card h3{font-size:1.05rem;color:var(--ink);margin:4px 0 0}
+.act-card p{font-size:.88rem;color:var(--muted);line-height:1.55;margin:0}
+@media(max-width:960px){.act-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.act-grid{grid-template-columns:minmax(0,1fr)}}
