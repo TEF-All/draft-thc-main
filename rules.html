@@ -10,6 +10,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="./styles.css">
+<style>
+.pdf-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 14px;background:#f5f8fc;border:1px solid var(--line);border-radius:12px;margin-bottom:14px}
+.pdf-bar .grp{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pdf-bar .btn{min-height:36px;padding:6px 12px;font-size:.86rem}
+.pdf-bar .pg-info{font-size:.88rem;font-weight:600;color:var(--ink);padding:0 6px}
+.pdf-spread{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;background:#e9eff6;border:1px solid var(--line);border-radius:14px;padding:16px;min-height:420px;align-items:start}
+.pdf-spread.single{grid-template-columns:minmax(0,1fr);max-width:780px;margin-inline:auto}
+.pdf-spread canvas{width:100%;height:auto;display:block;background:#fff;border-radius:6px;box-shadow:0 4px 16px #102e531c}
+.pdf-loading{grid-column:1/-1;text-align:center;padding:60px 16px;color:var(--muted);font-size:.95rem}
+@media(max-width:760px){.pdf-spread{grid-template-columns:minmax(0,1fr);padding:10px}}
+</style>
 </head>
 <body class="mobile-shell">
 <a class="skip" href="#content">ข้ามไปเนื้อหา</a>
@@ -24,7 +35,7 @@
   <nav id="home-nav" aria-label="เมนูหลัก">
    <a href="index.html">หน้าแรก</a>
    <a href="rules.html" aria-current="page">กฎกติกา 2570</a>
-   <a href="https://drive.google.com/drive/folders/1S5SWqKUFzc76tlpFUQerCZCnzBV978iM?usp=drive_link" target="_blank" rel="noopener">Test Dressage</a>
+   <a href="tests.html">Test Dressage</a>
    <a href="https://thailand-championships-2027.focusflow-phalot.workers.dev/" target="_blank" rel="noopener">รายการแข่งขัน</a>
    <a href="organizer.html">สำหรับผู้จัด</a>
   </nav>
@@ -41,7 +52,17 @@
    <h2>ข้อบังคับและกติกาการแข่งขัน ประจำปี 2570</h2>
    <a class="btn primary" href="rules-2570.pdf" download><svg class="ico"><use href="#download"/></svg>ดาวน์โหลด PDF</a>
   </div>
-  <iframe class="pdf-frame" src="rules-2570.pdf" title="ข้อบังคับและกติกาการแข่งขัน 2570"></iframe>
+  <div class="pdf-bar">
+   <div class="grp">
+    <button type="button" class="btn" id="pdf-prev" disabled>‹ หน้าก่อนหน้า</button>
+    <span class="pg-info" id="pdf-info">กำลังโหลด…</span>
+    <button type="button" class="btn" id="pdf-next" disabled>หน้าถัดไป ›</button>
+   </div>
+   <div class="grp">
+    <button type="button" class="btn primary" id="pdf-mode" aria-pressed="true">มุมมอง 2 หน้าคู่</button>
+   </div>
+  </div>
+  <div class="pdf-spread" id="pdf-spread"><div class="pdf-loading">กำลังโหลดเอกสารกฎกติกาการแข่งขัน 2570…</div></div>
   <p class="pdf-fallback">หากไม่แสดงผล <a class="inline-link" href="rules-2570.pdf" target="_blank" rel="noopener">เปิดไฟล์ PDF ในแท็บใหม่</a></p>
  </section>
 </main>
@@ -51,6 +72,34 @@ const menuButton=document.querySelector('.home-menu');
 const menu=document.getElementById('home-nav');
 menuButton.addEventListener('click',()=>{const open=menuButton.getAttribute('aria-expanded')!=='true';menuButton.setAttribute('aria-expanded',String(open));menu.classList.toggle('is-open',open)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menuButton.getAttribute('aria-expanded')==='true'){menuButton.click();menuButton.focus()}});
+</script>
+<script type="module">
+import * as pdfjsLib from 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.8.69/build/pdf.min.mjs';
+pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.8.69/build/pdf.worker.min.mjs';
+const spread=document.getElementById('pdf-spread'),info=document.getElementById('pdf-info');
+const btnPrev=document.getElementById('pdf-prev'),btnNext=document.getElementById('pdf-next'),btnMode=document.getElementById('pdf-mode');
+let doc=null,page=1,twoCol=window.innerWidth>760;
+async function renderPage(num){
+  const p=await doc.getPage(num),vp=p.getViewport({scale:1.5});
+  const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;
+  await p.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
+  return c;
+}
+async function draw(){
+  if(!doc)return;
+  spread.classList.toggle('single',!twoCol);
+  btnMode.textContent=twoCol?'สลับเป็น 1 หน้า':'สลับเป็น 2 หน้าคู่';
+  const nums=twoCol&&page<doc.numPages?[page,page+1]:[page];
+  info.textContent=nums.length===2?`หน้า ${nums[0]}–${nums[1]} / ${doc.numPages}`:`หน้า ${nums[0]} / ${doc.numPages}`;
+  btnPrev.disabled=page<=1;btnNext.disabled=nums[nums.length-1]>=doc.numPages;
+  spread.innerHTML='';
+  for(const n of nums)spread.appendChild(await renderPage(n));
+}
+btnPrev.onclick=()=>{page=Math.max(1,page-(twoCol?2:1));draw()};
+btnNext.onclick=()=>{page=Math.min(doc.numPages,page+(twoCol?2:1));draw()};
+btnMode.onclick=()=>{twoCol=!twoCol;draw()};
+try{doc=await pdfjsLib.getDocument('rules-2570.pdf').promise;await draw();}
+catch(e){spread.innerHTML='<div class="pdf-loading">ไม่สามารถโหลดตัวอ่าน PDF ได้ กรุณากด “เปิดไฟล์ PDF ในแท็บใหม่” ด้านล่าง</div>';}
 </script>
 </body>
 </html>
