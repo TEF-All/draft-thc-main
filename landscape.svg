@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1650 430" preserveAspectRatio="none">
+<defs>
+ <linearGradient id="mist" x2="0" y2="1"><stop stop-color="#8aa9c9"/><stop offset="1" stop-color="#cddcea"/></linearGradient>
+ <linearGradient id="meadow" x2="0" y2="1"><stop stop-color="#87a8c6"/><stop offset="1" stop-color="#c6d8ea"/></linearGradient>
+ <pattern id="fence" width="79" height="52" patternUnits="userSpaceOnUse"><path d="M4 52V0m-4 9h79M0 31h79" fill="none" stroke="white" stroke-width="6"/></pattern>
+ <g id="poplar" fill="currentColor"><path d="M0 0q-3-20-1-32h3l2 32z"/><path d="M0-11Q-12-15-10-33l-2-4 3-29 3-3Q-3-98 0-105q5 19 6 36l3 4q6 46-2 50z"/></g>
+ <g id="wood"><use href="#poplar" transform="scale(.65)"/><use href="#poplar" x="20"/><use href="#poplar" transform="translate(38 1)scale(.78)"/><use href="#poplar" transform="translate(52 0)scale(.52)"/></g>
+</defs>
+<path fill="#fff" opacity=".55" d="M810 115q88-19 170-14 26-23 79-24 80-1 94 18 69 2 117 20zm517 26q48-16 102-13 33-22 78-18 33-27 89-25 39-1 64 10v46z"/>
+<path fill="#b4ccdf" d="M210 326l271-44 76-16 130-40 44 5 71-19 104 43 94 5 162-84 34 6 64-37 128 54 30-4 51-12 54 21 130-49v275H210z"/>
+<path fill="url(#mist)" d="M280 348l276-63 59-4 68-31 60 14 111-27 135 28 121-40 42-22 24 4 20-8 131 52 93-35 39 6 119-54 87 11v255H280z"/>
+<path fill="#94b2cd" d="M0 359q355-3 615-55t575-17q59-2 134-20t119-14q123-42 221-19v196H0z"/>
+<g color="#6b91b1" opacity=".78"><use href="#wood" transform="translate(725 306)scale(.62)"/><use href="#wood" transform="translate(789 309)scale(.41)"/><use href="#wood" transform="translate(1485 296)scale(.7)"/><use href="#wood" transform="translate(1570 288)scale(1.05)"/><use href="#wood" transform="translate(1654 284)scale(1.4)"/></g>
+<path fill="url(#meadow)" d="M0 354Q545 282 990 309T1650 263V433H0Z"/>
+<path d="M560 387 Q867 333 1286 350T1650 307V430H560z" fill="#acc5dc"/>
+<g fill="url(#fence)" opacity=".7"><path transform="matrix(.79 .045 0 .71 40 293)" d="M400 0h1180v52H400z"/><path transform="matrix(1.15 -.11 0 .93 1316 351)" d="M-60 0h380v52H-60z"/></g>
+<path d="M0 420Q309 377 675 389T1305 394T1680 354V430H0z" fill="#d5e4f0"/>
+</svg>
