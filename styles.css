@@ -64,8 +64,8 @@ nav [aria-current]:after{content:"";height:3px;position:absolute;bottom:0;left:0
 .service{display:flex;gap:22px;padding:29px 30px}
 .icon-box{height:60px;width:60px;background:#edf4fc;color:#245185;flex-shrink:0;border-radius:16px;justify-content:center}
 .icon-box .ico{height:31px;width:31px;stroke-width:1.6}
-.service.handbook-card .icon-box{background:#f7f2e8;color:#966621}
-.activity-pending{margin-top:12px;color:var(--muted);font-size:1rem}
+.services[aria-labelledby="act-heading"] .service:first-child .icon-box,.service.handbook-card .icon-box{background:#f7f2e8;color:#966621}
+.home-page .services[aria-labelledby="act-heading"] .service .activity-pending{margin:0;align-self:center;color:var(--muted);font-size:1rem}
 .service>div+div{display:flex;flex-direction:column;align-items:start}
 .service h2,.service h3{margin-top:2px;font-size:1.42rem}
 .service p{margin:6px 0 22px;color:var(--muted)}
