@@ -43,7 +43,7 @@ nav [aria-current]:after{content:"";height:3px;position:absolute;bottom:0;left:0
 .kicker,.eyeline{font:700 .83rem/1.4 Arial,sans-serif;letter-spacing:.17em;text-transform:uppercase;display:flex;align-items:center;gap:12px;color:#365577}
 .flag{width:29px;height:18px;background:linear-gradient(#bb233b 16.66%,#fff 16.66% 33.33%,#192c55 33.33% 66.66%,#fff 66.66% 83.33%,#bb233b 83.33%);box-shadow:0 0 0 1px #234b730c;border-radius:2px}
 .hero h1{font:700 clamp(4.75rem,7.35vw,6.8rem)/1.12 "Snell Roundhand","Snell Roundhand Bold","Pinyon Script","Apple Chancery",Georgia,serif;letter-spacing:-.01em;margin:.125em 0 .12em -.02em;color:#102c51}
-.hero em{font-style:normal;font-weight:700;font-size:.88em;letter-spacing:-.01em;color:#36608e}
+.hero em{font-style:normal;font-weight:700;font-size:.88em;letter-spacing:-.01em;color:#fff}
 .hero .event-word{display:inline-block;vertical-align:middle;margin:0 .08em .08em .02em;font:inherit;font-size:1em;line-height:1;color:#36608e;letter-spacing:0}
 .hero p{font-size:clamp(1.19rem,1.75vw,1.55rem);font-weight:500;color:#2c4764}
 .actions{flex-wrap:wrap;gap:12px;margin-top:30px}
