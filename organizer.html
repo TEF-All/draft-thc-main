@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="./styles.css">
+<link rel="stylesheet" href="./styles.css?v=e2866ca8">
 </head>
 <body class="mobile-shell">
 <a class="skip" href="#content">ข้ามไปเนื้อหา</a>
@@ -24,7 +24,13 @@
   <button class="home-menu" type="button" aria-controls="home-nav" aria-expanded="false">☰ <span>เมนู</span></button>
   <nav id="home-nav" aria-label="เมนูหลัก">
    <a href="index.html">หน้าแรก</a>
-   <a href="rules.html">กฎกติกา 2570</a>
+   <div class="nav-drop">
+    <button type="button" aria-expanded="false" aria-controls="rules-menu">กฎกติกา 2570<svg class="ico mini" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    <div class="nav-sub" id="rules-menu">
+     <a href="rules.html">ข้อบังคับและกติกา Dressage</a>
+     <a href="vet.html">ข้อกำหนดสัตวแพทย์ 2570</a>
+    </div>
+   </div>
    <a href="tests.html">Test Dressage</a>
    <a href="https://thailand-championships-2027.focusflow-phalot.workers.dev/" target="_blank" rel="noopener">รายการแข่งขัน</a>
    <a href="organizer.html" aria-current="page">สำหรับผู้จัด</a>
@@ -67,11 +73,6 @@
  </details>
 </main>
 <footer><div class="wrap foot"><span>สมาคมกีฬาขี่ม้าแห่งประเทศไทย ในพระบรมราชูปถัมภ์</span><span>ติดต่อเรา (Contact Us): <a class="inline-link" href="mailto:dressage.event@gmail.com">dressage.event@gmail.com</a> · THC Online · Dressage 2570</span></div></footer>
-<script>
-const menuButton=document.querySelector('.home-menu');
-const menu=document.getElementById('home-nav');
-menuButton.addEventListener('click',()=>{const open=menuButton.getAttribute('aria-expanded')!=='true';menuButton.setAttribute('aria-expanded',String(open));menu.classList.toggle('is-open',open)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menuButton.getAttribute('aria-expanded')==='true'){menuButton.click();menuButton.focus()}});
-</script>
+<script src="./menu.js?v=ba1ead72"></script>
 </body>
 </html>

@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Pinyon+Script&display=swap">
-<link rel="stylesheet" href="./styles.css">
+<link rel="stylesheet" href="./styles.css?v=e2866ca8">
 </head>
 <body class="home-page mobile-shell">
 <a class="skip" href="#content">ข้ามไปเนื้อหา</a>
@@ -27,7 +27,13 @@
   <button class="home-menu" type="button" aria-controls="home-nav" aria-expanded="false">☰ <span>เมนู</span></button>
   <nav id="home-nav" aria-label="เมนูหลัก">
    <a href="index.html" aria-current="page">หน้าแรก</a>
-   <a href="rules.html">กฎกติกา 2570</a>
+   <div class="nav-drop">
+    <button type="button" aria-expanded="false" aria-controls="rules-menu">กฎกติกา 2570<svg class="ico mini" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    <div class="nav-sub" id="rules-menu">
+     <a href="rules.html">ข้อบังคับและกติกา Dressage</a>
+     <a href="vet.html">ข้อกำหนดสัตวแพทย์ 2570</a>
+    </div>
+   </div>
    <a href="tests.html">Test Dressage</a>
    <a href="https://thailand-championships-2027.focusflow-phalot.workers.dev/" target="_blank" rel="noopener">รายการแข่งขัน</a>
    <a href="organizer.html">สำหรับผู้จัด</a>
@@ -89,19 +95,8 @@
 </div>
 </main>
 <footer><div class="wrap foot"><span>สมาคมกีฬาขี่ม้าแห่งประเทศไทย ในพระบรมราชูปถัมภ์</span><span>ติดต่อเรา (Contact Us): <a class="inline-link" href="mailto:dressage.event@gmail.com">dressage.event@gmail.com</a> · THC Online · Dressage 2570</span></div></footer>
+<script src="./menu.js?v=ba1ead72"></script>
 <script>
-const homeMenu = document.querySelector('.home-menu');
-homeMenu.addEventListener('click', () => {
- const open = homeMenu.getAttribute('aria-expanded') !== 'true';
- homeMenu.setAttribute('aria-expanded', String(open));
- document.getElementById('home-nav').classList.toggle('is-open', open);
-});
-document.addEventListener('keydown', event => {
- if (event.key === 'Escape' && homeMenu.getAttribute('aria-expanded') === 'true') {
-  homeMenu.click(); homeMenu.focus();
- }
-});
-
 const guideLink = document.querySelector('a[href="#guide"]');
 const guideBox = document.getElementById('guide');
 if (guideLink && guideBox) {
